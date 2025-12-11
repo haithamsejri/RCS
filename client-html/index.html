@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Stock - Teccart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>📦 Gestion des Produits</h1>
+            <p>Interface Client HTML/JS consommant l'API Flask</p>
+        </header>
+
+        <section class="form-section">
+            <h3 id="form-title">Ajouter un nouveau produit</h3>
+
+            <input type="hidden" id="product-id">
+
+            <div class="form-grid">
+                <input type="text" id="name" placeholder="Nom du produit" required>
+                <input type="number" id="price" placeholder="Prix ($)" step="0.01" required>
+                <input type="text" id="description" placeholder="Description" class="full-width" required>
+                <input type="text" id="picture" placeholder="URL de l'image (http://...)" class="full-width" required>
+            </div>
+
+            <div class="form-actions">
+                <button id="btn-save" onclick="sauvegarderProduit()" class="btn-add">Ajouter le produit</button>
+                <button id="btn-cancel" onclick="annulerEdition()" class="btn-cancel" style="display:none;">Annuler</button>
+            </div>
+        </section>
+
+        <section id="liste-produits" class="products-grid">
+            <p>Chargement des données...</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
